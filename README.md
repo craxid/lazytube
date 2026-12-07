@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/versi-1.0.0-D8262C" alt="Versi 1.0.0">
   <img src="https://img.shields.io/badge/Android-5.0%2B-3DDC84" alt="Android 5.0+">
   <img src="https://img.shields.io/badge/Kotlin-2.0-7F52FF" alt="Kotlin">
-  <img src="https://img.shields.io/badge/paket-id.my.hxa.magerin-555555" alt="Paket id.my.hxa.magerin">
+  <img src="https://img.shields.io/badge/paket-id.my.hxa.video-555555" alt="Paket id.my.hxa.video">
 </p>
 
 ---

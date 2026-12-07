@@ -13,7 +13,7 @@ android {
     buildToolsVersion = "35.0.1"
 
     defaultConfig {
-        applicationId = "id.my.hxa.magerin"
+        applicationId = "id.my.hxa.video"
         minSdk = 21
         targetSdk = 35
         versionCode = 1
