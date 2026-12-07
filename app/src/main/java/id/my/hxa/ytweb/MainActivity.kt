@@ -267,7 +267,10 @@ class MainActivity : Activity() {
                 val url = request.url
                 val host = url.host ?: return false
                 val scheme = url.scheme ?: ""
-                if (scheme == "mailto" || scheme == "tel" || scheme == "intent") {
+                if (scheme == "intent") {
+                    return tanganiIntent(view, url)
+                }
+                if (scheme == "mailto" || scheme == "tel") {
                     return try {
                         startActivity(Intent(Intent.ACTION_VIEW, url))
                         true
@@ -275,9 +278,16 @@ class MainActivity : Activity() {
                         true
                     }
                 }
+                // Domain Google regional (accounts.google.co.id dst) wajib
+                // ikut di dalam: alur login Google mampir ke sana, dan
+                // versi lama yg cuma kenal google.com melemparnya ke
+                // Chrome di tengah verifikasi 2 langkah.
+                val domainGoogle = host.matches(
+                    Regex("(^|\\.)google\\.[a-z]{2,}(\\.[a-z]{2})?$")
+                )
                 val stayInside = host.endsWith("youtube.com") ||
                     host.endsWith("youtu.be") ||
-                    host.endsWith("google.com") ||
+                    domainGoogle ||
                     host.endsWith("googleapis.com") ||
                     host.endsWith("gstatic.com") ||
                     host.endsWith("googleusercontent.com")
@@ -742,6 +752,31 @@ class MainActivity : Activity() {
             return
         }
         webView.goBack()
+    }
+
+    // Tautan intent:// dari halaman login Google jangan ditembakkan
+    // mentah-mentah: intent itu biasanya bertujuan Chrome dan bikin
+    // alur masuk kabur ke peramban. Bila ada alamat cadangan
+    // (browser_fallback_url), muat alamat itu di WebView saja.
+    // Intent aplikasi beneran (bukan peramban) tetap diteruskan.
+    private fun tanganiIntent(view: WebView, url: Uri): Boolean {
+        return try {
+            val intent = Intent.parseUri(url.toString(), Intent.URI_INTENT_SCHEME)
+            val fallback = intent.getStringExtra("browser_fallback_url")
+            if (fallback != null) {
+                view.loadUrl(fallback)
+                return true
+            }
+            val pkg = intent.`package` ?: intent.component?.packageName
+            if (pkg == "com.android.chrome") {
+                true
+            } else {
+                startActivity(intent)
+                true
+            }
+        } catch (e: Exception) {
+            true
+        }
     }
 
     private fun diBerandaYoutube(): Boolean {
