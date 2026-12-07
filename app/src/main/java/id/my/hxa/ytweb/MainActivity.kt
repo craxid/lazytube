@@ -278,12 +278,15 @@ class MainActivity : Activity() {
                         true
                     }
                 }
-                // Domain Google regional (accounts.google.co.id dst) wajib
-                // ikut di dalam: alur login Google mampir ke sana, dan
-                // versi lama yg cuma kenal google.com melemparnya ke
-                // Chrome di tengah verifikasi 2 langkah.
+                // Semua subdomain google.* wajib ikut di dalam, termasuk
+                // domain regional (accounts.google.co.id dst): alur login,
+                // tambah akun, dan logout Google mampir ke sana. Pola
+                // regex lama rusak: matches() menuntut kecocokan seluruh
+                // string, jadi accounts.google.com tidak pernah lolos
+                // dan malah dilempar ke Chrome (ketahuan dari toast
+                // pelacak di build debug 7 Des).
                 val domainGoogle = host.matches(
-                    Regex("(^|\\.)google\\.[a-z]{2,}(\\.[a-z]{2})?$")
+                    Regex("^(.*\\.)?google\\.[a-z]{2,}(\\.[a-z]{2})?$")
                 )
                 val stayInside = host.endsWith("youtube.com") ||
                     host.endsWith("youtu.be") ||
