@@ -6,6 +6,7 @@ import android.app.PictureInPictureParams
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.app.AlertDialog
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -732,12 +733,37 @@ class MainActivity : Activity() {
             (webView.webChromeClient as? WebChromeClient)?.onHideCustomView()
             return
         }
-        if (webView.canGoBack()) {
-            webView.goBack()
-        } else {
-            @Suppress("DEPRECATION")
-            super.onBackPressed()
+        // Di beranda YouTube tombol kembali jangan cuma mundur ke tab
+        // atau halaman sebelumnya: kasih pilihan keluar aplikasi,
+        // ke layar awal, atau batal. Riwayat habis juga diperlakukan
+        // sama krn posisinya setara beranda.
+        if (diBerandaYoutube() || !webView.canGoBack()) {
+            dialogPilihanKeluar()
+            return
         }
+        webView.goBack()
+    }
+
+    private fun diBerandaYoutube(): Boolean {
+        val url = webView.url ?: return false
+        return try {
+            val uri = Uri.parse(url)
+            val host = uri.host ?: return false
+            if (!host.endsWith("youtube.com")) return false
+            val path = uri.path ?: "/"
+            path == "/" || path.isEmpty()
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    private fun dialogPilihanKeluar() {
+        AlertDialog.Builder(this)
+            .setMessage("Keluar dari aplikasi?")
+            .setPositiveButton("Keluar") { _, _ -> finishAffinity() }
+            .setNeutralButton("Layar Awal") { _, _ -> finish() }
+            .setNegativeButton("Batal", null)
+            .show()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
