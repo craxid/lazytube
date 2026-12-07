@@ -754,17 +754,26 @@ class MainActivity : Activity() {
         webView.goBack()
     }
 
-    // Tautan intent:// dari halaman login Google jangan ditembakkan
-    // mentah-mentah: intent itu biasanya bertujuan Chrome dan bikin
-    // alur masuk kabur ke peramban. Bila ada alamat cadangan
-    // (browser_fallback_url), muat alamat itu di WebView saja.
-    // Intent aplikasi beneran (bukan peramban) tetap diteruskan.
+    // Tautan intent:// dari halaman Google (tambah akun, logout)
+    // jangan ditembakkan mentah-mentah: isinya alamat https biasa yg
+    // dibungkus format intent, dan Android akan menyerahkannya ke
+    // Chrome. Alamat https di dalamnya dimuat di WebView saja, begitu
+    // juga alamat cadangannya (browser_fallback_url) bila ada. Yg
+    // diteruskan ke aplikasi luar cuma intent aplikasi beneran dgn
+    // skema khusus, bukan http/https.
     private fun tanganiIntent(view: WebView, url: Uri): Boolean {
         return try {
             val intent = Intent.parseUri(url.toString(), Intent.URI_INTENT_SCHEME)
             val fallback = intent.getStringExtra("browser_fallback_url")
             if (fallback != null) {
                 view.loadUrl(fallback)
+                return true
+            }
+            val data = intent.data
+            if (data != null &&
+                (data.scheme == "https" || data.scheme == "http")
+            ) {
+                view.loadUrl(data.toString())
                 return true
             }
             val pkg = intent.`package` ?: intent.component?.packageName
