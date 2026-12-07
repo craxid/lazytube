@@ -64,13 +64,13 @@
             android:textStyle="bold" />
 
         <Button
-            android:id="@+id/btnPeramban"
+            android:id="@+id/btnCekUpdate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:backgroundTint="#262626"
             android:padding="10dp"
-            android:text="BUKA DI PERAMBAN"
+            android:text="CEK UPDATE"
             android:textColor="#FFFFFF"
             android:textSize="13sp" />
     </LinearLayout>
