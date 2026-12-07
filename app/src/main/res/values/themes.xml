@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.YTWeb" parent="android:Theme.Material.NoActionBar">
+        <!-- windowOptOutEdgeToEdgeEnforcement SENGAJA dibuang di
+             v1.3.3: item itu terbukti menahan jendela di wilayah aman
+             (termasuk menghindari punch hole) dan mengalahkan
+             shortEdges di bawah ini, bar kiri layar penuh tidak
+             berubah di v1.3.1/v1.3.2 (diukur dari foto user). Jarak
+             status bar di tampilan biasa sekarang diatur manual
+             lewat listener insets di MainActivity. -->
+        <!-- layar penuh harus memakai area punch hole; diatur di tema
+             biar diterapkan sistem sejak jendela dibuat. Cara runtime
+             di v1.2.0 terbukti tidak berpengaruh di HP user (bar kiri
+             tetap 155px persis), jadi dipindah ke sini di v1.3.1. -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+</resources>
