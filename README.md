@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="icon.png" width="160" alt="Ikon Magerin">
+  <img src="icon.png" width="160" alt="Ikon LazyTube">
 </p>
 
-<h1 align="center">Magerin</h1>
+<h1 align="center">LazyTube</h1>
 
 <p align="center">
   <b>Nonton YouTube versi web tanpa iklan, intro dilewati otomatis.<br>
-  Pagarnya yang berjaga, kamu rebahan aja.</b>
+  Kamu rebahan aja, aplikasinya yang bekerja.</b>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versi-1.0.0-D8262C" alt="Versi 1.0.0">
+  <img src="https://img.shields.io/badge/versi-1.0.4-D8262C" alt="Versi 1.0.4">
   <img src="https://img.shields.io/badge/Android-5.0%2B-3DDC84" alt="Android 5.0+">
   <img src="https://img.shields.io/badge/Kotlin-2.0-7F52FF" alt="Kotlin">
   <img src="https://img.shields.io/badge/paket-id.my.hxa.video-555555" alt="Paket id.my.hxa.video">
@@ -18,15 +18,17 @@
 
 ---
 
-## Kenapa Namanya Magerin?
+## Kenapa Namanya LazyTube?
 
-**Magerin**, ikonnya **pagar**. Beda satu huruf.
+**Lazy** itu malas gerak, **Tube**-nya dari YouTube.
 
-Mager itu singkatan *malas gerak*: mager pencet tombol lewati intro, mager nonton iklan, mager bangun dari rebahan. Semua kemageran itu diselesaikan aplikasi ini. Kamu cukup rebahan, pagarnya yang bekerja: iklan dihadang di luar, intro dan outro dilewati, video tetap jalan walau layar mati.
+Malas pencet tombol lewati intro, malas nonton iklan, malas bangun dari rebahan. Semua kemalasan itu diselesaikan aplikasi ini. Kamu cukup rebahan: iklan dihadang di luar, intro dan outro dilewati, video tetap jalan walau layar mati.
+
+Dulu aplikasi ini bernama Magerin sampai versi 1.0.3, diganti nama jadi LazyTube mulai 1.0.4. Isi dan paketnya sama, tidak perlu hapus pasang ulang.
 
 ## Tentang
 
-Magerin adalah aplikasi Android native Kotlin yang membuka YouTube versi web (`m.youtube.com`) di dalam WebView yang sudah dirapikan: bebas iklan, ada tombol lewati intro dan outro, bisa putar latar belakang dan Picture-in-Picture, plus layar awal native untuk mengatur semuanya. Ringan, tanpa dependensi eksternal, dan tidak mengumpulkan data apa pun.
+LazyTube adalah aplikasi Android native Kotlin yang membuka YouTube versi web (`m.youtube.com`) di dalam WebView yang sudah dirapikan: bebas iklan, ada tombol lewati intro dan outro, bisa putar latar belakang dan Picture-in-Picture, plus layar awal native untuk mengatur semuanya. Ringan, tanpa dependensi eksternal, dan tidak mengumpulkan data apa pun.
 
 ## Fitur
 
@@ -112,11 +114,11 @@ Hasilnya ada di `app/build/outputs/apk/release/`. Untuk rilis yang bisa dipasang
 
 ## Privasi
 
-Magerin tidak punya server sendiri dan tidak mengirim data ke mana pun. Satu-satunya koneksi keluar adalah ke YouTube yang kamu buka dan ke API SponsorBlock saat mengambil data segmen. Login dan cookie tersimpan lokal di penyimpanan WebView perangkat kamu dan bisa dihapus kapan saja lewat tombol **Hapus Data Login**.
+LazyTube tidak punya server sendiri dan tidak mengirim data ke mana pun. Satu-satunya koneksi keluar adalah ke YouTube yang kamu buka dan ke API SponsorBlock saat mengambil data segmen. Login dan cookie tersimpan lokal di penyimpanan WebView perangkat kamu dan bisa dihapus kapan saja lewat tombol **Hapus Data Login**.
 
 ## Disclaimer
 
-Magerin adalah aplikasi penggemar yang tidak resmi. YouTube adalah merek dagang Google LLC. Aplikasi ini tidak berafiliasi, tidak didukung, dan tidak disponsori oleh Google LLC.
+LazyTube adalah aplikasi penggemar yang tidak resmi. YouTube adalah merek dagang Google LLC. Aplikasi ini tidak berafiliasi, tidak didukung, dan tidak disponsori oleh Google LLC.
 
 ## Pengembang
 
@@ -127,4 +129,4 @@ Magerin adalah aplikasi penggemar yang tidak resmi. YouTube adalah merek dagang 
 
 ---
 
-<p align="center">Dibuat untuk kaum rebahan. Magerin aja.</p>
+<p align="center">Dibuat untuk kaum rebahan.</p>

@@ -54,7 +54,7 @@ class BackgroundService : Service() {
             Notification.Builder(this)
         }
         return builder
-            .setContentTitle("Magerin")
+            .setContentTitle("LazyTube")
             .setContentText("Putar latar belakang aktif")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setContentIntent(openIntent)

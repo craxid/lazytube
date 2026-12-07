@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:gravity="center"
-            android:text="Magerin"
+            android:text="LazyTube"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
             android:textStyle="bold" />

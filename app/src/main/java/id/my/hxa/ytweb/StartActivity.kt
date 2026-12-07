@@ -106,7 +106,7 @@ class StartActivity : Activity() {
                             dialogUpdate(namaBaru, catatan, urlApk)
                         kodeBaru in 0..kodeIni ->
                             Toast.makeText(
-                                this, "Magerin sudah versi terbaru",
+                                this, "LazyTube sudah versi terbaru",
                                 Toast.LENGTH_LONG
                             ).show()
                         else ->
@@ -145,7 +145,7 @@ class StartActivity : Activity() {
         val isi = if (catatan.isNotEmpty()) catatan
             else "Versi baru tersedia, unduh sekarang?"
         AlertDialog.Builder(this)
-            .setTitle("Magerin v$namaBaru tersedia")
+            .setTitle("LazyTube v$namaBaru tersedia")
             .setMessage(isi)
             .setPositiveButton("Unduh") { _, _ -> unduhApk(urlApk, namaBaru) }
             .setNegativeButton("Nanti", null)
@@ -181,14 +181,14 @@ class StartActivity : Activity() {
         try {
             val dm = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
             val req = DownloadManager.Request(Uri.parse(urlApk))
-                .setTitle("Magerin v$namaBaru")
-                .setDescription("Mengunduh update Magerin")
+                .setTitle("LazyTube v$namaBaru")
+                .setDescription("Mengunduh update LazyTube")
                 .setMimeType("application/vnd.android.package-archive")
                 .setNotificationVisibility(
                     DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
                 )
                 .setDestinationInExternalPublicDir(
-                    Environment.DIRECTORY_DOWNLOADS, "Magerin.apk"
+                    Environment.DIRECTORY_DOWNLOADS, "LazyTube.apk"
                 )
             idUnduhan = dm.enqueue(req)
             daftarkanPenerimaUnduhan(dm)
@@ -213,7 +213,7 @@ class StartActivity : Activity() {
                 }
                 if (uri == null) {
                     Toast.makeText(
-                        ctx, "Unduhan selesai, buka Magerin.apk di folder Unduhan",
+                        ctx, "Unduhan selesai, buka LazyTube.apk di folder Unduhan",
                         Toast.LENGTH_LONG
                     ).show()
                     return
@@ -228,7 +228,7 @@ class StartActivity : Activity() {
                     ctx.startActivity(pasang)
                 } catch (e: Exception) {
                     Toast.makeText(
-                        ctx, "Unduhan selesai, buka Magerin.apk di folder Unduhan",
+                        ctx, "Unduhan selesai, buka LazyTube.apk di folder Unduhan",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -318,9 +318,9 @@ class StartActivity : Activity() {
 
     companion object {
         // Feed update sengaja ditaruh di web sendiri, bukan repo GitHub,
-        // krn repo Magerin masih privat dan berkas mentahnya tidak bisa
+        // krn repo LazyTube masih privat dan berkas mentahnya tidak bisa
         // diambil aplikasi tanpa login.
-        private const val FEED_UPDATE = "https://hxa.my.id/apps/magerin-update.json"
+        private const val FEED_UPDATE = "https://hxa.my.id/apps/lazytube-update.json"
     }
 
     @Deprecated("Deprecated in Java")
